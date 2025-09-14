@@ -1,0 +1,133 @@
+import React, { useState } from "react";
+
+// SkillKart-style single-file React component (Tailwind CSS required)
+// Usage: Paste this into a Create React App / Vite project as App.jsx
+// Styling: Tailwind CSS (recommended). Theme: red / white / black.
+// IMPORTANT: This template contains placeholder products only. Do NOT use
+// it to host or distribute pirated or illegal software. Replace placeholders
+// with legal products, affiliate links, or downloadable assets you have rights to.
+
+export default function App() {
+  const initialCategories = [
+    {
+      id: "software",
+      title: "Software",
+      items: [
+        { id: 1, title: "Adobe-like Suite (Placeholder)", desc: "Legal description here", price: "Free", tag: "Bundle" },
+        { id: 2, title: "Video Editing Pack (Placeholder)", desc: "High quality presets & templates", price: "₹199", tag: "Reels" },
+      ],
+    },
+    {
+      id: "reels",
+      title: "Reels & Templates",
+      items: [
+        { id: 3, title: "Reels Pack Vol.1", desc: "30 trendy templates", price: "₹99", tag: "Templates" },
+        { id: 4, title: "Transitions Pack", desc: "Pro transitions for quick edits", price: "₹149", tag: "Transitions" },
+      ],
+    },
+    {
+      id: "assets",
+      title: "Assets",
+      items: [
+        { id: 5, title: "Stingers & Overlays", desc: "Pack of 50 overlays", price: "Free", tag: "Overlays" },
+        { id: 6, title: "Royalty-free Music", desc: "Short loops for reels", price: "₹49", tag: "Audio" },
+      ],
+    },
+  ];
+
+  const [categories] = useState(initialCategories);
+  const [activeCat, setActiveCat] = useState(categories[0].id);
+  const [query, setQuery] = useState("");
+
+  const activeItems = categories.find((c) => c.id === activeCat)?.items || [];
+  const filtered = activeItems.filter(
+    (i) => i.title.toLowerCase().includes(query.toLowerCase()) || i.desc.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <div className="min-h-screen bg-black text-white">
+      <header className="bg-gradient-to-r from-red-700 via-black to-red-900 p-6 shadow-lg">
+        <div className="max-w-6xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-red-800 font-bold text-xl">SK</div>
+            <div>
+              <h1 className="text-2xl font-extrabold">SkillKart Clone</h1>
+              <p className="text-sm text-gray-200">Attractive red · white · black theme • GitHub + Pages ready</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <input
+              aria-label="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search in category..."
+              className="px-3 py-2 rounded-md bg-white/10 placeholder-gray-300 focus:bg-white/20 outline-none"
+            />
+            <button className="px-4 py-2 rounded-md bg-white text-red-800 font-semibold">Login</button>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-6 p-6">
+        {/* Sidebar */}
+        <aside className="lg:col-span-1 bg-white/5 rounded-xl p-4 h-fit">
+          <h2 className="font-bold text-lg text-red-300 mb-4">Categories</h2>
+          <nav className="flex flex-col gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => { setActiveCat(cat.id); setQuery(""); }}
+                className={`text-left px-3 py-2 rounded-md transition-all ${activeCat === cat.id ? "bg-red-700 text-white" : "hover:bg-white/5 text-gray-200"}`}
+              >
+                {cat.title}
+              </button>
+            ))}
+          </nav>
+
+          <div className="mt-6 border-t border-white/10 pt-4">
+            <h3 className="text-sm text-gray-300 font-semibold">Quick Filters</h3>
+            <div className="flex gap-2 mt-2 flex-wrap">
+              <button className="px-2 py-1 text-sm rounded bg-white/10">Free</button>
+              <button className="px-2 py-1 text-sm rounded bg-white/10">Paid</button>
+              <button className="px-2 py-1 text-sm rounded bg-white/10">Trending</button>
+            </div>
+          </div>
+        </aside>
+
+        {/* Product grid */}
+        <section className="lg:col-span-3">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-2xl font-bold text-red-200">{categories.find(c => c.id === activeCat)?.title}</h2>
+            <div className="text-sm text-gray-300">{filtered.length} items</div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((item) => (
+              <article key={item.id} className="rounded-2xl p-4 bg-white/5 hover:scale-105 transform transition-shadow shadow-lg">
+                <div className="h-40 rounded-lg bg-gradient-to-br from-red-800 via-black to-red-900 flex items-center justify-center text-white font-bold text-lg">Preview</div>
+                <h3 className="mt-3 font-semibold text-xl">{item.title}</h3>
+                <p className="text-sm text-gray-300 mt-1">{item.desc}</p>
+                <div className="mt-3 flex items-center justify-between">
+                  <div className="text-red-300 font-bold">{item.price}</div>
+                  <div className="flex items-center gap-2">
+                    <button className="px-3 py-1 rounded-md bg-white text-red-800 font-semibold text-sm">View</button>
+                    <button className="px-3 py-1 rounded-md border border-white/10 text-sm">Add</button>
+                  </div>
+                </div>
+              </article>
+            ))}
+
+            {filtered.length === 0 && (
+              <div className="col-span-full text-center text-gray-300 py-10">No items found in this category.</div>
+            )}
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-black/90 border-t border-white/5 py-6">
+        <div className="max-w-6xl mx-auto text-center text-sm text-gray-400">© {new Date().getFullYear()} SkillKart Clone — Build responsibly. Use only licensed/legal assets.</div>
+      </footer>
+    </div>
+  );
+}
